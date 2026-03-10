@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile World | All Mobile Phones</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-brand i {
+            color: #ffd700;
+            margin-right: 10px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #ffd700 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 76px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            width: 100%;
+        }
+
+        .search-box input:focus {
+            outline: none;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* Brand Cards */
+        .brand-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102,126,234,0.3);
+        }
+
+        .brand-card i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .brand-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .brand-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Mobile Cards */
+        .mobile-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            height: 100%;
+            position: relative;
+        }
+
+        .mobile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102,126,234,0.3);
+        }
+
+        .badge-offer {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4444;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .mobile-img {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .mobile-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .mobile-card:hover .mobile-img img {
+            transform: scale(1.1);
+        }
+
+        .mobile-info {
+            padding: 20px;
+        }
+
+        .mobile-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .mobile-specs {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .mobile-specs i {
+            color: #667eea;
+            margin-right: 5px;
+        }
+
+        .mobile-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .mobile-price small {
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: normal;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .rating {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .rating span {
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102,126,234,0.2);
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        /* Compare Section */
+        .compare-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .compare-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer h5 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .footer a {
+            color: #999;
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer a:hover {
+            color: #667eea;
+            padding-left: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                background: transparent;
+            }
+            
+            .search-box input {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-phone"></i> Mobile World
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#brands">Brands</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#mobiles">Mobiles</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#offers">Offers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#compare">Compare</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">Find Your Perfect Mobile</h1>
+                <p class="hero-text">Discover the latest smartphones from top brands. Compare prices, features, and find the best deals.</p>
+                <div class="search-box d-flex">
+                    <input type="text" class="form-control" placeholder="Search mobiles...">
+                    <button class="btn">Search</button>
+                </div>
+                <div class="mt-4">
+                    <span class="badge bg-light text-dark me-2 p-2">iPhone 15</span>
+                    <span class="badge bg-light text-dark me-2 p-2">Samsung S24</span>
+                    <span class="badge bg-light text-dark me-2 p-2">OnePlus 12</span>
+                    <span class="badge bg-light text-dark p-2">Xiaomi 14</span>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus-.jpg" alt="iPhone" class="img-fluid" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Brands Section -->
+<section id="brands" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Top Mobile Brands</h2>
+            <p>Choose from the world's leading smartphone manufacturers</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-apple"></i>
+                    <h4>Apple</h4>
+                    <p>iPhone 15, 14, SE</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-phone"></i>
+                    <h4>Samsung</h4>
+                    <p>S24, S23, A Series</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-phone"></i>
+                    <h4>OnePlus</h4>
+                    <p>12, 11, Nord Series</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-phone"></i>
+                    <h4>Xiaomi</h4>
+                    <p>14, 13, Redmi Note</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-phone"></i>
+                    <h4>Google</h4>
+                    <p>Pixel 8, 7, 6a</p>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4">
+                <div class="brand-card">
+                    <i class="bi bi-phone"></i>
+                    <h4>Motorola</h4>
+                    <p>Edge 40, G Series</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mobiles Section -->
+<section id="mobiles" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Latest Smartphones</h2>
+            <p>Check out the newest arrivals with amazing features</p>
+        </div>
+        <div class="row">
+            <!-- iPhone 15 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">New</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus-.jpg" alt="iPhone 15">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Apple iPhone 15</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> A16 Bionic | <i class="bi bi-camera"></i> 48MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.9)</span>
+                        </div>
+                        <div class="mobile-price">₹79,900 <small>₹89,900</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samsung S24 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">-10%</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-5g-.jpg" alt="Samsung S24">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Samsung Galaxy S24</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Snapdragon 8 Gen 3 | <i class="bi bi-camera"></i> 200MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="mobile-price">₹84,999 <small>₹94,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OnePlus 12 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">Best Seller</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/oneplus-12-.jpg" alt="OnePlus 12">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">OnePlus 12</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Snapdragon 8 Gen 3 | <i class="bi bi-camera"></i> 50MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.7)</span>
+                        </div>
+                        <div class="mobile-price">₹64,999 <small>₹69,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xiaomi 14 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">Sale</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-5g.jpg" alt="Xiaomi 14">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Xiaomi 14</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Snapdragon 8 Gen 3 | <i class="bi bi-camera"></i> 50MP Leica</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        <div class="mobile-price">₹59,999 <small>₹64,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Pixel 8 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">Camera King</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8.jpg" alt="Pixel 8">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Google Pixel 8</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Tensor G3 | <i class="bi bi-camera"></i> 50MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="mobile-price">₹69,999 <small>₹75,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nothing Phone 2 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">Unique</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/nothing-phone-2-.jpg" alt="Nothing Phone 2">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Nothing Phone 2</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Snapdragon 8+ | <i class="bi bi-camera"></i> 50MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                            <span>(4.2)</span>
+                        </div>
+                        <div class="mobile-price">₹44,999 <small>₹49,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motorola Edge 40 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">Budget</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-40-.jpg" alt="Motorola Edge 40">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Motorola Edge 40</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Dimensity 8020 | <i class="bi bi-camera"></i> 50MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <span>(4.4)</span>
+                        </div>
+                        <div class="mobile-price">₹29,999 <small>₹34,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Redmi Note 13 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mobile-card">
+                    <div class="badge-offer">🔥 5G</div>
+                    <div class="mobile-img">
+                        <img src="https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-5g.jpg" alt="Redmi Note 13">
+                    </div>
+                    <div class="mobile-info">
+                        <h5 class="mobile-title">Redmi Note 13 Pro</h5>
+                        <p class="mobile-specs"><i class="bi bi-cpu"></i> Snapdragon 7s | <i class="bi bi-camera"></i> 200MP</p>
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <span>(4.6)</span>
+                        </div>
+                        <div class="mobile-price">₹27,999 <small>₹32,999</small></div>
+                        <button class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-truck"></i>
+                    <h4>Free Shipping</h4>
+                    <p>On orders above ₹999</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <h4>7 Days Return</h4>
+                    <p>Easy return policy</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-shield-check"></i>
+                    <h4>1 Year Warranty</h4>
+                    <p>Manufacturer warranty</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-credit-card"></i>
+                    <h4>Secure Payment</h4>
+                    <p>100% secure transactions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compare Section -->
+<section id="compare" class="compare-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-4 fw-bold mb-4">Compare Mobiles</h2>
+                <p class="lead mb-4">Confused between two phones? Compare specs, prices, and features side by side.</p>
+                <div class="compare-box">
+                    <div class="row">
+                        <div class="col-5">
+                            <select class="form-select">
+                                <option>iPhone 15</option>
+                                <option>Samsung S24</option>
+                                <option>OnePlus 12</option>
+                            </select>
+                        </div>
+                        <div class="col-2 text-center">
+                            <i class="bi bi-arrow-right fs-3"></i>
+                        </div>
+                        <div class="col-5">
+                            <select class="form-select">
+                                <option>Samsung S24</option>
+                                <option>iPhone 15</option>
+                                <option>OnePlus 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-light w-100 mt-3 py-3">Compare Now</button>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus-.jpg" alt="Compare" class="img-fluid" style="max-height: 300px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Offers Section -->
+<section id="offers" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Special Offers</h2>
+            <p>Don't miss out on these amazing deals</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-gift fs-1 text-primary mb-3"></i>
+                        <h4>Bank Offers</h4>
+                        <p>10% instant discount on HDFC, ICICI, SBI cards</p>
+                        <span class="badge bg-primary">Limited Period</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-phone fs-1 text-success mb-3"></i>
+                        <h4>Exchange Offer</h4>
+                        <p>Get up to ₹20,000 off on exchange</p>
+                        <span class="badge bg-success">Extra 5%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-wifi fs-1 text-danger mb-3"></i>
+                        <h4>Student Offer</h4>
+                        <p>Special discount for students with valid ID</p>
+                        <span class="badge bg-danger">15% Off</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Have questions? We're here to help 24/7</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <form class="bg-white p-4 rounded-3 shadow">
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" placeholder="Enter your phone">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="4" placeholder="Write your message"></textarea>
+                    </div>
+                    <button class="btn btn-primary w-100 py-3">Send Message</button>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-white p-4 rounded-3 shadow h-100">
+                    <h4 class="mb-4">Get in Touch</h4>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-geo-alt-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Address</h5>
+                            <p>123, Mobile Market, Andheri East, Mumbai - 400093</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-telephone-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Phone</h5>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-envelope-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Email</h5>
+                            <p>support@mobileworld.com</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <i class="bi bi-clock-fill fs-3 text-primary me-3"></i>
+                        <div>
+                            <h5>Working Hours</h5>
+                            <p>Mon - Sat: 10:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h5>Mobile World</h5>
+                <p>India's largest mobile phone store. Get the best deals on all smartphones with warranty and support.</p>
+                <div class="social-links">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h5>Quick Links</h5>
+                <a href="#home">Home</a>
+                <a href="#brands">Brands</a>
+                <a href="#mobiles">Mobiles</a>
+                <a href="#offers">Offers</a>
+                <a href="#compare">Compare</a>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Popular Brands</h5>
+                <a href="#">Apple iPhone</a>
+                <a href="#">Samsung Galaxy</a>
+                <a href="#">OnePlus</a>
+                <a href="#">Xiaomi</a>
+                <a href="#">Google Pixel</a>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe for latest offers</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Email">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <hr class="bg-light">
+        <p class="text-center mb-0">&copy; 2024 Mobile World. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Smooth Scroll -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
